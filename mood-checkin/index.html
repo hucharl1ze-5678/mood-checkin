@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你今天过得好吗？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="pixel-bg"></div>
+
+  <div class="deco-sprite deco-bear" id="deco-bear" aria-hidden="true"></div>
+  <div class="deco-sprite deco-bunny" id="deco-bunny" aria-hidden="true"></div>
+  <div class="deco-sprite deco-cat" id="deco-cat" aria-hidden="true"></div>
+
+  <div id="page-question" class="page active">
+    <div class="card">
+      <div class="card-mascot" id="mascot-question"></div>
+      <p class="eyebrow">♡ daily check-in ♡</p>
+      <p id="today-date" class="today-date"></p>
+      <h1 class="question">你今天过得好吗？</h1>
+      <p class="question-sub">轻轻点选，留住此刻的心情</p>
+      <div class="choices">
+        <button id="btn-good" class="btn-pixel btn-good" type="button">好</button>
+      </div>
+    </div>
+    <button id="btn-bad" class="btn-pixel btn-bad" type="button">不好</button>
+  </div>
+
+  <div id="page-mood" class="page">
+    <div class="card wide">
+      <p class="eyebrow">♡ today's journal ♡</p>
+      <h1 class="title">记录今天的心情</h1>
+      <p class="subtitle">给今天打个分，写下一些感想吧</p>
+
+      <div class="rating-section">
+        <label for="mood-slider">心情评分</label>
+        <div class="rating-display">
+          <div class="mood-icon-wrap">
+            <div id="mood-pixel" class="mood-pixel" aria-hidden="true"></div>
+            <span id="mood-label" class="mood-label">一般</span>
+          </div>
+          <div class="rating-numbers">
+            <span id="rating-value">5</span>
+            <span class="rating-max">/ 10</span>
+          </div>
+        </div>
+        <div class="slider-wrap">
+          <input id="mood-slider" type="range" min="1" max="10" value="5" step="1" />
+        </div>
+        <div class="rating-labels">
+          <span>心碎</span>
+          <span>一般</span>
+          <span>开心</span>
+        </div>
+      </div>
+
+      <div class="thoughts-section">
+        <label for="thoughts">今天的感想</label>
+        <textarea
+          id="thoughts"
+          placeholder="写下今天发生的一些事、感受或想说的话……"
+          rows="6"
+        ></textarea>
+      </div>
+
+      <button id="btn-submit" class="btn-pixel btn-submit" type="button">封存今天</button>
+      <p id="submit-message" class="submit-message" hidden>已记录 ♡ 今天的心情已收入日历</p>
+    </div>
+  </div>
+
+  <div id="page-calendar" class="page">
+    <div class="card wide">
+      <div class="calendar-mascots" aria-hidden="true">
+        <span id="cal-star"></span>
+        <span id="cal-heart"></span>
+      </div>
+      <p class="eyebrow">♡ mood milestones ♡</p>
+      <h1 class="title">心情日历</h1>
+      <p class="subtitle">每一天，都是一个小小的里程碑</p>
+
+      <div class="milestone-bar">
+        <div class="milestone-stat">
+          <span id="stat-total" class="stat-num">0</span>
+          <span class="stat-label">已记录天数</span>
+        </div>
+        <div class="milestone-divider"></div>
+        <div class="milestone-stat">
+          <span id="stat-streak" class="stat-num">0</span>
+          <span class="stat-label">连续记录</span>
+        </div>
+        <div class="milestone-divider"></div>
+        <div class="milestone-stat">
+          <span id="stat-avg" class="stat-num">—</span>
+          <span class="stat-label">平均心情</span>
+        </div>
+      </div>
+
+      <div class="calendar-frame">
+        <div class="calendar-nav">
+          <button id="cal-prev" class="btn-pixel btn-small" type="button" aria-label="上个月">◀</button>
+          <h2 id="cal-month-label" class="cal-month-label"></h2>
+          <button id="cal-next" class="btn-pixel btn-small" type="button" aria-label="下个月">▶</button>
+        </div>
+
+        <div class="cal-weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span>
+          <span>四</span><span>五</span><span>六</span>
+        </div>
+        <div id="cal-grid" class="cal-grid"></div>
+      </div>
+
+      <div id="day-detail" class="day-detail" hidden>
+        <p id="day-detail-date" class="day-detail-date"></p>
+        <p id="day-detail-mood" class="day-detail-mood"></p>
+        <p id="day-detail-thoughts" class="day-detail-thoughts"></p>
+      </div>
+
+      <p class="sync-hint" id="sync-hint"></p>
+    </div>
+  </div>
+
+  <script src="pixel-art.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
